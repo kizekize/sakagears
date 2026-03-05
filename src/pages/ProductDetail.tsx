@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import { products } from '@/data/products';
 import { useCart } from '@/context/CartContext';
+import { formatPrice } from '@/lib/formatPrice';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -80,9 +81,9 @@ const ProductDetail = () => {
               </div>
 
               <div className="flex items-baseline gap-3 mt-6">
-                <span className="font-mono-price font-bold text-3xl text-hot">${product.price}</span>
+                <span className="font-mono-price font-bold text-3xl text-hot">{formatPrice(product.price)}</span>
                 {product.originalPrice && (
-                  <span className="font-mono-price text-lg text-muted-foreground line-through">${product.originalPrice}</span>
+                  <span className="font-mono-price text-lg text-muted-foreground line-through">{formatPrice(product.originalPrice)}</span>
                 )}
               </div>
 
@@ -143,7 +144,7 @@ const ProductDetail = () => {
               {/* Shipping Badge */}
               <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
                 <Truck className="w-4 h-4 text-primary" />
-                <span>Free shipping on orders over $50</span>
+                <span>Free shipping on orders over ₮175,000</span>
               </div>
             </div>
           </div>

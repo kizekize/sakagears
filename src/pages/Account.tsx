@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import { products } from '@/data/products';
+import { formatPrice } from '@/lib/formatPrice';
 
 const tabs = [
   { id: 'profile', label: 'Profile', icon: User },
@@ -15,9 +16,9 @@ const tabs = [
 ];
 
 const mockOrders = [
-  { id: 'ORD-001', date: 'Feb 28, 2026', status: 'Delivered', total: 209.98, items: 2 },
-  { id: 'ORD-002', date: 'Mar 2, 2026', status: 'Shipped', total: 149.99, items: 1 },
-  { id: 'ORD-003', date: 'Mar 5, 2026', status: 'Processing', total: 34.99, items: 1 },
+  { id: 'ORD-001', date: 'Feb 28, 2026', status: 'Delivered', total: 734800, items: 2 },
+  { id: 'ORD-002', date: 'Mar 2, 2026', status: 'Shipped', total: 524900, items: 1 },
+  { id: 'ORD-003', date: 'Mar 5, 2026', status: 'Processing', total: 119900, items: 1 },
 ];
 
 const statusColors: Record<string, string> = {
@@ -112,7 +113,7 @@ const Account = () => {
                         <span className={`px-3 py-1 rounded-full text-xs font-heading font-medium ${statusColors[order.status]}`}>
                           {order.status}
                         </span>
-                        <span className="font-mono-price font-semibold text-hot">${order.total.toFixed(2)}</span>
+                        <span className="font-mono-price font-semibold text-hot">{formatPrice(order.total)}</span>
                       </div>
                     </div>
                   ))}
