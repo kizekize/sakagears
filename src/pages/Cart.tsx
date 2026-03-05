@@ -3,11 +3,12 @@ import { Minus, Plus, Trash2, Gamepad2, ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useCart } from '@/context/CartContext';
+import { formatPrice } from '@/lib/formatPrice';
 
 const Cart = () => {
   const { items, removeFromCart, updateQuantity, subtotal } = useCart();
-  const shipping = subtotal > 50 ? 0 : 9.99;
-  const tax = subtotal * 0.08;
+  const shipping = subtotal > 175000 ? 0 : 34900;
+  const tax = subtotal * 0.1;
   const total = subtotal + shipping + tax;
 
   return (
@@ -48,7 +49,7 @@ const Cart = () => {
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
-                        <span className="font-mono-price font-semibold text-hot">${(product.price * quantity).toFixed(2)}</span>
+                        <span className="font-mono-price font-semibold text-hot">{formatPrice(product.price * quantity)}</span>
                       </div>
                     </div>
                     <button onClick={() => removeFromCart(product.id)} className="text-muted-foreground hover:text-primary transition-colors self-start">
@@ -65,16 +66,16 @@ const Cart = () => {
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between text-muted-foreground">
                       <span>Subtotal</span>
-                      <span className="font-mono-price">${subtotal.toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Shipping</span>
-                      <span className="font-mono-price">{shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`}</span>
-                    </div>
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Tax</span>
-                      <span className="font-mono-price">${tax.toFixed(2)}</span>
-                    </div>
+                       <span className="font-mono-price">{formatPrice(subtotal)}</span>
+                     </div>
+                     <div className="flex justify-between text-muted-foreground">
+                       <span>Shipping</span>
+                       <span className="font-mono-price">{shipping === 0 ? 'FREE' : formatPrice(shipping)}</span>
+                     </div>
+                     <div className="flex justify-between text-muted-foreground">
+                       <span>Tax (10%)</span>
+                       <span className="font-mono-price">{formatPrice(tax)}</span>
+                     </div>
                   </div>
 
                   {/* Promo */}
@@ -88,7 +89,7 @@ const Cart = () => {
                   <div className="border-t border-primary/10 mt-6 pt-4">
                     <div className="flex justify-between items-baseline">
                       <span className="font-heading font-semibold text-foreground">Total</span>
-                      <span className="font-mono-price font-bold text-2xl text-hot">${total.toFixed(2)}</span>
+                      <span className="font-mono-price font-bold text-2xl text-hot">{formatPrice(total)}</span>
                     </div>
                   </div>
 

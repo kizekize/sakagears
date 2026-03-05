@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingCart, Star } from 'lucide-react';
 import { Product } from '@/data/products';
 import { useCart } from '@/context/CartContext';
+import { formatPrice } from '@/lib/formatPrice';
 
 const ProductCard = ({ product }: { product: Product }) => {
   const { addToCart } = useCart();
@@ -43,9 +44,9 @@ const ProductCard = ({ product }: { product: Product }) => {
 
         <div className="mt-auto pt-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="font-mono-price font-semibold text-hot text-lg">${product.price}</span>
+            <span className="font-mono-price font-semibold text-hot text-lg">{formatPrice(product.price)}</span>
             {product.originalPrice && (
-              <span className="font-mono-price text-sm text-muted-foreground line-through">${product.originalPrice}</span>
+              <span className="font-mono-price text-sm text-muted-foreground line-through">{formatPrice(product.originalPrice)}</span>
             )}
           </div>
           <button

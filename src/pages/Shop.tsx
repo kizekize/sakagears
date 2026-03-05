@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import { products, categories } from '@/data/products';
+import { formatPrice } from '@/lib/formatPrice';
 
 const sortOptions = ['Featured', 'Price: Low-High', 'Price: High-Low', 'Newest', 'Top Rated'];
 
@@ -14,7 +15,7 @@ const Shop = () => {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [sortBy, setSortBy] = useState('Featured');
   const [gridView, setGridView] = useState(true);
-  const [priceRange, setPriceRange] = useState([0, 600]);
+  const [priceRange, setPriceRange] = useState([0, 2000000]);
   const [showFilters, setShowFilters] = useState(false);
 
   let filtered = selectedCategory ? products.filter(p => p.category === selectedCategory) : products;
@@ -98,19 +99,19 @@ const Shop = () => {
                 <div className="mb-6">
                   <h4 className="text-sm font-medium text-muted-foreground mb-3">Price Range</h4>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <span className="font-mono-price">${priceRange[0]}</span>
+                    <span className="font-mono-price">{formatPrice(priceRange[0])}</span>
                     <span>—</span>
-                    <span className="font-mono-price">${priceRange[1]}</span>
+                    <span className="font-mono-price">{formatPrice(priceRange[1])}</span>
                   </div>
                   <input
                     type="range"
-                    min={0} max={600} value={priceRange[1]}
+                    min={0} max={2000000} step={10000} value={priceRange[1]}
                     onChange={e => setPriceRange([priceRange[0], parseInt(e.target.value)])}
                     className="w-full mt-2 accent-primary"
                   />
                 </div>
 
-                <button onClick={() => { setSelectedCategory(''); setPriceRange([0, 600]); }} className="text-sm text-hot hover:underline">
+                <button onClick={() => { setSelectedCategory(''); setPriceRange([0, 2000000]); }} className="text-sm text-hot hover:underline">
                   Clear Filters
                 </button>
               </div>
@@ -126,7 +127,7 @@ const Shop = () => {
               {filtered.length === 0 && (
                 <div className="text-center py-20">
                   <p className="text-muted-foreground text-lg">No products found.</p>
-                  <button onClick={() => { setSelectedCategory(''); setPriceRange([0, 600]); }} className="mt-4 text-primary hover:underline">Clear filters</button>
+                  <button onClick={() => { setSelectedCategory(''); setPriceRange([0, 2000000]); }} className="mt-4 text-primary hover:underline">Clear filters</button>
                 </div>
               )}
             </div>

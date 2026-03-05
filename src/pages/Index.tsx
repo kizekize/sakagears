@@ -14,7 +14,7 @@ const categoryIcons: Record<string, any> = { Mice: Mouse, Keyboards: Keyboard, H
 const categoryData = [
   { name: 'Mice', icon: Mouse }, { name: 'Keyboards', icon: Keyboard }, { name: 'Headphones', icon: Headphones },
   { name: 'Mousepads', icon: Square }, { name: 'Chairs', icon: Armchair }, { name: 'Desks', icon: Monitor },
-  { name: 'Accessories', icon: Sparkles }, { name: 'Gloves', icon: Hand },
+  { name: 'Accessories', icon: Sparkles }, { name: 'Thumb Gloves', icon: Hand },
 ];
 
 const Index = () => {
